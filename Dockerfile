@@ -58,5 +58,10 @@ COPY --from=builder /usr/local/bundle /usr/local/bundle
 # Copy application code from builder
 COPY --from=builder $APP_ROOT $APP_ROOT
 
+RUN adduser -D app \
+ && mkdir -p _site .jekyll-cache \
+ && chown -R app _site .jekyll-cache
+USER app
+
 # Startup
 CMD [ "bundle", "exec", "jekyll", "serve", "--force_polling", "-H", "0.0.0.0", "-P", "5000" ]
