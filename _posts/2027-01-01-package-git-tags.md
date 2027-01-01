@@ -1,10 +1,10 @@
 ---
 layout: post
 title: "Git tags are moving out of Packages API responses"
-date: 2026-12-21
+date: 2027-01-01
 ---
 
-If you read `repo_metadata.tags` from the Packages API, please switch to the top-level `tags_url` before **1 January 2027**, when we plan to [remove the embedded array](https://github.com/ecosyste-ms/packages/pull/2102). `repo_metadata` is a copy of the package's repository record, which today includes its Git tags. The same tags are available from the paginated endpoint at `tags_url`, and both fields are described in the [API docs](https://packages.ecosyste.ms/docs/index.html).
+If you read `repo_metadata.tags` from the Packages API, please switch to the top-level `tags_url` before **1 February 2027**, when we plan to [remove the embedded array](https://github.com/ecosyste-ms/packages/pull/2102). `repo_metadata` is a copy of the package's repository record, which today includes its Git tags. The same tags are available from the paginated endpoint at `tags_url`, which is described in the [API docs](https://packages.ecosyste.ms/docs/index.html).
 
 You'll find the new tags link on individual packages and on each package in standard list responses. Compact responses are unchanged. If you rely on the embedded tags and need more time to switch, please get in touch at [support@ecosyste.ms](mailto:support@ecosyste.ms).
 
